@@ -305,6 +305,13 @@ impl SelectionCase {
         self
     }
 
+    /// Whether the prompt counts as prefill load, as
+    /// `WorkerSelectionRequest::tracks_prefill_tokens` returns it.
+    pub fn track_prefill_tokens(mut self, track: bool) -> Self {
+        self.request.track_prefill_tokens = track;
+        self
+    }
+
     /// The session `RequestInfo::session_context` returns.
     pub fn session_context(mut self, session_context: SessionContext) -> Self {
         self.request.session_context = Some(session_context);
